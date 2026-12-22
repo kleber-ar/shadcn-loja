@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍣 Loja Zap
 
-## Getting Started
+## Projeto online: <https://shadcn-loja-sushi.vercel.app/>
 
-First, run the development server:
+Aplicação de cardápio digital para uma loja de sushi, desenvolvida com **Next.js**, **React** e **TypeScript**, com catálogo de produtos, carrinho de compras e finalização do pedido pelo **WhatsApp**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+O projeto permite navegar pelas categorias do cardápio, montar o pedido no carrinho e enviar os dados de entrega direto para o WhatsApp da loja, sem cadastro e sem pagamento online.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 💡 Observações
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Aplicação desenvolvida utilizando o **Next.js App Router**.
+- Catálogo com 36 produtos divididos em 4 categorias: combos, sushis, temakis e bebidas.
+- Gerenciamento de estado global do carrinho e do checkout utilizando **Zustand**.
+- Checkout em etapas (dados do cliente, endereço e envio), com formulários validados por **React Hook Form** e **Zod**.
+- Pedido finalizado gerando uma mensagem formatada e abrindo o link do **WhatsApp** da loja.
+- **Demonstração:** o deploy de portfólio usa um número de WhatsApp fictício (`5521999999999`), então o checkout abre o WhatsApp nesse número de exemplo e não chega a uma loja real. Para usar de verdade, basta trocar a variável `NEXT_PUBLIC_ZAP` pelo número da loja.
+- Componentes de interface construídos com **shadcn/ui** e ícones do **Lucide**.
+- Tema claro e escuro com **next-themes**.
+- Feedback visual ao adicionar itens ao carrinho utilizando **Sonner** (toasts).
+- Interface responsiva, com skeleton de carregamento nos produtos.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Tecnologias Utilizadas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Front-end
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- ▲ **Next.js 16** – Framework React para construção da aplicação.
+- ⚛️ **React 19** – Biblioteca para construção de interfaces.
+- 🟦 **TypeScript 5** – Tipagem estática para maior segurança e organização do código.
+- 🎨 **Tailwind CSS 4** – Framework CSS baseado em classes utilitárias.
+- 🧩 **shadcn/ui** – Componentes de interface reutilizáveis e acessíveis.
+- 🖼️ **Lucide** – Biblioteca de ícones.
+- 🌗 **next-themes** – Alternância entre tema claro e escuro.
+- 🔔 **Sonner** – Notificações toast ao interagir com o carrinho.
 
-## Deploy on Vercel
+### Gerenciamento de estado e formulários
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 🔄 **Zustand** – Estado global do carrinho e das etapas do checkout.
+- 📝 **React Hook Form** – Controle dos formulários do checkout.
+- ✅ **Zod** – Validação dos dados de cliente e endereço.
+- 💬 **WhatsApp (wa.me)** – Envio do pedido formatado para a loja.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Qualidade de código
+
+- 🧹 **Biome** – Lint e formatação do código.
+
+---
+
+## 🛠️ Funcionalidades
+
+- Catálogo de produtos organizado em abas por categoria:
+  - Combos
+  - Sushis
+  - Temakis
+  - Bebidas
+- Cards de produto com imagem, nome e preço.
+- Adição de itens ao carrinho com feedback visual (toast).
+- Indicação no card de quantos itens daquele produto já estão no carrinho.
+- Carrinho lateral (sidebar) com:
+  - Lista de itens do pedido
+  - Controle de quantidade de cada item
+  - Remoção de itens
+  - Valor total atualizado em tempo real
+- Checkout em etapas:
+  - Nome do cliente
+  - Endereço de entrega (rua, número, complemento, bairro, cidade e estado)
+  - Envio do pedido
+- Validação dos formulários com mensagens de erro por campo.
+- Geração automática da mensagem do pedido com nome, endereço e itens.
+- Envio do pedido para o WhatsApp da loja com um clique.
+- Alternância entre tema claro e escuro.
+- Skeleton de carregamento enquanto os produtos são exibidos.
+- Interface responsiva para celular e desktop.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por [Kleber Rodrigues](https://github.com/kleber-ar).
+
+[Repositório no GitHub](https://github.com/kleber-ar/shadcn-loja)
